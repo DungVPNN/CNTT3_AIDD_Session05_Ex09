@@ -1,0 +1,43 @@
+Ca trùng: đổi lịch id 2 (Phòng Mai) sang Phòng Sen, trùng 15/12 14:00–15:30
+PATCH /api/bookings/2/change-room {"roomId":1}
+HTTP 409
+{"error":"Phòng đã có người đặt trong giờ này"}
+
+Lịch không tồn tại
+PATCH /api/bookings/999/change-room {"roomId":2}
+HTTP 404
+{"error":"Không tìm thấy"}
+
+Lịch đã hủy (id 1 đã đổi phòng trước đó)
+PATCH /api/bookings/1/change-room {"roomId":2}
+HTTP 404
+{"error":"Không tìm thấy"}
+
+Phòng mới trùng phòng hiện tại
+PATCH /api/bookings/2/change-room {"roomId":3}
+HTTP 400
+{"error":"Thông tin chưa hợp lệ"}
+
+Dữ liệu Nam sau các lần gọi lỗi (id 2 vẫn Phòng Mai, chưa bị hủy):
+[
+  {
+    "id": 4,
+    "roomId": 2,
+    "roomName": "Phòng Trúc",
+    "owner": "Nam",
+    "title": "Họp nhóm tuần",
+    "date": "2026-12-14",
+    "startTime": "09:00",
+    "endTime": "10:00"
+  },
+  {
+    "id": 2,
+    "roomId": 3,
+    "roomName": "Phòng Mai",
+    "owner": "Nam",
+    "title": "Demo cho khách",
+    "date": "2026-12-15",
+    "startTime": "14:00",
+    "endTime": "15:30"
+  }
+]
